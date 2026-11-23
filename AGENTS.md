@@ -574,7 +574,7 @@ System module groups in hosts/_modules/:
 - `gaming/` - Gaming tools
 - `nvidia/` - NVIDIA GPU configuration
 - `printing/` - Printing support
-- `security/` - Authenticator system integration (aegis-desktop polkit policy)
+- `security/` - Authenticator system integration (aegis-desktop polkit policy), YubiKey (pcscd, udev, opt-in sudo/polkit PAM)
 - `streaming/` - Streaming tools
 - `wm/` - System-level WM support (quickshell, veila config)
 
@@ -585,7 +585,7 @@ Home module groups in home/_modules/:
 - `gamedev/` - Game development (aseprite, godot, inkscape)
 - `notes/` - Note-taking (logseq, obsidian)
 - `office/` - Office (libreoffice, sparrow)
-- `security/` - Authenticator applications (aegis-desktop)
+- `security/` - Authenticator applications (aegis-desktop), YubiKey tools (ykman, Yubico Authenticator, scdaemon config)
 - `streaming/` - Streaming (obs-studio)
 - `wm/` - WM session stack (hyprland, niri, walker, mako, awww, stasis, veila, quickshell, waybar, elephant)
 
