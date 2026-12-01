@@ -1,3 +1,6 @@
+// Enables QApplication mode so tray items can show their native menus.
+//@ pragma UseQApplication
+
 import Quickshell
 import Quickshell.Io
 import QtQuick

@@ -147,8 +147,15 @@ Item {
             model: SystemTray.items
 
             Item {
+                id: trayItem
                 width: 20
                 height: 20
+
+                function openMenu(mouse) {
+                    // display() takes the parent window plus a position relative to it
+                    const pos = mapToItem(null, mouse.x, mouse.y)
+                    modelData.display(QsWindow.window, pos.x, pos.y)
+                }
 
                 Image {
                     anchors.fill: parent
@@ -162,12 +169,12 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                     onClicked: function(mouse) {
-                        if (mouse.button === Qt.LeftButton)
+                        if (mouse.button === Qt.LeftButton && !modelData.onlyMenu)
                             modelData.activate()
                         else
-                            modelData.display(mouse, parent, 0, 0)
+                            trayItem.openMenu(mouse)
                     }
                 }
             }
@@ -227,10 +234,17 @@ Item {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 hoverEnabled: true
-                onClicked: bar.terminalExec("bluetooth.bluetui", "bluetui")
+                onClicked: function(mouse) {
+                    if (bar.btAdapter == null) {
+                        var p = mapToItem(bar, width / 2, 0)
+                        bar.showTip("Bluetooth: no adapter found", p.x, 32)
+                    } else {
+                        bar.terminalExec("bluetooth.bluetui", "bluetui")
+                    }
+                }
                 onEntered: {
                     var p = mapToItem(bar, width / 2, 0)
-                    var state = bar.btPowered ? "On" : "Off"
+                    var state = bar.btAdapter == null ? "no adapter" : (bar.btPowered ? "On" : "Off")
                     var dev = bar.btDeviceName ? " - " + bar.btDeviceName : ""
                     bar.showTip("Bluetooth: " + state + dev, p.x, 32)
                 }
