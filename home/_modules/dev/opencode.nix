@@ -10,11 +10,24 @@
   config,
   lib,
   pkgs,
+  userSettings,
   ...
 }:
+let
+  opencodeDir = "${config.home.homeDirectory}/.dotfiles/home/${userSettings.username}/opencode";
+in
 {
   programs.opencode = {
     enable = true;
     tui = lib.mkForce { };
+  };
+
+  xdg.configFile = {
+    "opencode/agents".source = config.lib.file.mkOutOfStoreSymlink "${opencodeDir}/agents";
+    "opencode/commands".source = config.lib.file.mkOutOfStoreSymlink "${opencodeDir}/commands";
+    "opencode/skills".source = config.lib.file.mkOutOfStoreSymlink "${opencodeDir}/skills";
+    "opencode/opencode.jsonc".source =
+      config.lib.file.mkOutOfStoreSymlink "${opencodeDir}/opencode.jsonc";
+    "opencode/cli.json".source = config.lib.file.mkOutOfStoreSymlink "${opencodeDir}/cli.json";
   };
 }
